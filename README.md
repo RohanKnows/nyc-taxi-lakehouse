@@ -11,6 +11,23 @@ A medallion-architecture (bronze → silver → gold) pipeline built with **PySp
 
 CI runs the full pipeline on a real month of data on every push. The latest run's row counts, reject reasons and quality checks are in **[`reports/run_report.md`](reports/run_report.md)**.
 
+## Results: January 2024 (from CI)
+
+| Layer | Rows |
+|---|---|
+| Bronze (raw) | 2,964,624 |
+| Quarantined | 96,420 (3.25%) |
+| Silver (valid, de-duplicated) | 2,868,204 |
+
+- **Most common reject reasons:**
+  - zero or implausible distance: 59,622;
+  - negative fare or total: 34,138, mostly refunds and voids;
+  - trips over 6 hours: 1,772.
+- **Quality gate:** all error-level checks pass (0 duplicate IDs, reject rate 3.25% against a 10% limit).
+- **Idempotency:** re-running the month gave an identical silver row count (2,868,204).
+- **Insight from gold:** JFK and LaGuardia are the top two pickup zones by revenue ($11.2M and $5.8M in January), though Midtown Center has more trips than LaGuardia.
+- **Runtime on a 4-core CI runner:** about 70 seconds for bronze, silver and gold.
+
 ## Architecture
 
 ```mermaid
