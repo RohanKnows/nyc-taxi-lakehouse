@@ -38,7 +38,7 @@
 - Upper East Side South (Manhattan): 140,069 trips, $2,770,755
 - Times Sq/Theatre District (Manhattan): 102,893 trips, $2,763,477
 
-Timings (s): {"download_s": 0.2, "bronze_s": 21.3, "silver_s": 40.3, "gold_s": 6.9}
+Timings (s): {"download_s": 0.3, "bronze_s": 18.5, "silver_s": 36.0, "gold_s": 6.2}
 
 ## Idempotency check
 
