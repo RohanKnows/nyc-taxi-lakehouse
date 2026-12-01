@@ -1,0 +1,17 @@
+[project]
+name = "nyc-taxi-lakehouse"
+version = "0.1.0"
+description = "PySpark + Delta Lake medallion pipeline on NYC TLC taxi data."
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 170
+src = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-and-run:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src
+      SPARK_DRIVER_MEMORY: 6g
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests (local Spark + Delta)
+        run: pytest -q
+      - name: Run pipeline on January 2024 and check idempotency
+        run: python -m lakehouse.run --month 2024-01 --check-idempotency
+      - name: Publish report
+        run: cat reports/run_report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit updated report
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/run_report.md
+          git diff --cached --quiet || (git commit -m "Update pipeline run report [skip ci]" && git push)
